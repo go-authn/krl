@@ -30,7 +30,11 @@ func testKey(t testing.TB, seed byte) ssh.Signer {
 
 func testCert(t testing.TB, ca ssh.Signer, key ssh.PublicKey, serial uint64, id string) *ssh.Certificate {
 	t.Helper()
-	c := &ssh.Certificate{Key: key, Serial: serial, KeyId: id, CertType: ssh.UserCert, ValidBefore: ssh.CertTimeInfinity}
+	// x/crypto v0.59.0 refuses to sign a certificate with no principals.
+	c := &ssh.Certificate{
+		Key: key, Serial: serial, KeyId: id, CertType: ssh.UserCert,
+		ValidPrincipals: []string{"u"}, ValidBefore: ssh.CertTimeInfinity,
+	}
 	if err := c.SignCert(rand.Reader, ca); err != nil {
 		t.Fatal(err)
 	}
