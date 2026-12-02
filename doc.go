@@ -63,9 +63,11 @@
 //
 // Keys are parsed with golang.org/x/crypto/ssh, not OpenSSH's sshkey, so a
 // CA key in a certificate section is refused or accepted by that parser.
-// The two agree on every key type OpenSSH supports, with small exceptions:
-// x/crypto still parses ssh-dss keys, which OpenSSH 10 no longer does, and
-// does not refuse RSA keys shorter than 1024 bits.
+// The two agree on every key type OpenSSH supports, with one small exception:
+// x/crypto does not refuse RSA keys shorter than 1024 bits. ssh-dss (DSA)
+// keys, which x/crypto removed in v0.59.0, are refused as OpenSSH 10 refuses
+// them: a KRL whose certificate section names an ssh-dss CA fails to Parse
+// with a "CA key" error.
 //
 // Like OpenSSH, Parse allocates in proportion to what the KRL revokes, so
 // a KRL should come from a source trusted not to send an enormous one.
