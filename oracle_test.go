@@ -32,7 +32,7 @@ import (
 func sshKeygen(t *testing.T) string {
 	t.Helper()
 	if runtime.GOOS == "windows" {
-		t.Skip("the ssh-keygen oracle runs on the linux and darwin lanes; " +
+		t.Skip("the ssh-keygen oracle runs on the linux CI lane and on unix hosts that have it; " +
 			"Windows ships Win32-OpenSSH, a port this suite is not calibrated for")
 	}
 	p, err := exec.LookPath("ssh-keygen")
