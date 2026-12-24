@@ -33,8 +33,9 @@ blob or by SHA-1 / SHA-256 fingerprint.
 
 ## Judged by ssh-keygen
 
-The tests do not let the package agree with itself. On the linux and macOS CI
-lanes, `ssh-keygen` is the oracle (a missing one fails those lanes):
+The tests do not let the package agree with itself. On the linux CI lane,
+`ssh-keygen` is the oracle (a missing one fails that lane); on any other unix
+host that has `ssh-keygen`, the same tests run against it:
 
 | test | what ssh-keygen judges |
 | --- | --- |
